@@ -23,6 +23,7 @@ import { FaDocker } from "react-icons/fa";
 import { IoGitMergeSharp } from "react-icons/io5";
 import { VscTools } from "react-icons/vsc";
 import { MdDesignServices, MdOutlineQuiz } from "react-icons/md";
+import { SiLeetcode } from "react-icons/si";
 import { TbBinaryTree, TbMap2 } from "react-icons/tb";
 import InteractiveTerminal, {
   type InteractiveTerminalHandle,
@@ -142,6 +143,11 @@ export function Navbar() {
           name: "BS Visualizer",
           link: "https://binary-search-visualizer-mauve.vercel.app/",
           icon: <TbBinaryTree size={14} />,
+        },
+        {
+          name: "Leetcode 25",
+          link: "/leetcode-25",
+          icon: <SiLeetcode size={14} />,
         },
         {
           name: "Java Interview Questions and Answers",

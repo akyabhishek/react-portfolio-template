@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet";
 import { FiBookOpen, FiCode } from "react-icons/fi";
+import { SiLeetcode } from "react-icons/si";
 import { FaDocker } from "react-icons/fa";
 import { IoGitMergeSharp } from "react-icons/io5";
 import { MdDesignServices, MdOutlineQuiz } from "react-icons/md";
@@ -50,6 +51,15 @@ const resources = [
     ),
     category: "Architecture",
     badge: "GitHub",
+  },
+  {
+    name: "Leetcode 25",
+    description:
+      "25 problems that cover the patterns that show up repeatedly in interviews.",
+    link: "/leetcode-25",
+    icon: <SiLeetcode className="inline-block text-3xl text-emerald-500" />,
+    category: "Interview Prep",
+    badge: "Patterns",
   },
   {
     name: "Java Interview Q&A",
@@ -107,11 +117,11 @@ export default function ResourcesPage() {
         <title>Resources – Developer References, Tools & Guides</title>
         <meta
           name="description"
-          content="A collection of developer resources including Git cheatsheet, system design guides, Java interview Q&A, career roadmaps, and free online dev tools."
+          content="A collection of developer resources including LeetCode 25, Git and Docker cheatsheets, system design guides, Java interview Q&A, career roadmaps, and free online dev tools."
         />
         <meta
           name="keywords"
-          content="developer resources, git cheatsheet, system design, java interview, roadmap, devtools"
+          content="developer resources, leetcode 25, git cheatsheet, system design, java interview, roadmap, devtools"
         />
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://abhishekkumaryadav.in/resources" />

@@ -41,6 +41,7 @@ const LinksPage = lazy(() => import("@/pages/LinksPage"));
 const ClockPage = lazy(() => import("@/pages/ClockPage"));
 const SystemDesign = lazy(() => import("@/pages/SystemDesign"));
 const ResourcesPage = lazy(() => import("@/pages/ResourcesPage"));
+const Leetcode25 = lazy(() => import("@/pages/Leetcode25"));
 const SkillsPage = lazy(() => import("@/pages/SkillsPage"));
 const BooksPage = lazy(() => import("@/pages/BooksPage"));
 const ProjectsPage = lazy(() => import("@/pages/ProjectsPage"));
@@ -317,6 +318,14 @@ const router = createBrowserRouter([
         element: (
           <SuspenseWrapper>
             <ResourcesPage />
+          </SuspenseWrapper>
+        ),
+      },
+      {
+        path: "/leetcode-25",
+        element: (
+          <SuspenseWrapper>
+            <Leetcode25 />
           </SuspenseWrapper>
         ),
       },

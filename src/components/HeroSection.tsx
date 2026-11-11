@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { useTheme } from "@/components/theme-provider";
 import FloatingImage from "@/components/MyImage";
+import CutoutParticles from "@/components/CutoutParticles";
 import mainImage from "../../public/assets/abhishek-cutout.png";
 import { settings } from "@/config/settings";
 import {
@@ -50,6 +51,14 @@ export default function HeroSection(): JSX.Element {
   const bgEnabled = resolvedBgType !== "none" && !prefersReducedMotion;
 
   const [scrollY, setScrollY] = useState(0);
+  const [mountCutout, setMountCutout] = useState(false);
+  const [cutoutParticles, setCutoutParticles] = useState(false);
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+    const id = window.setTimeout(() => setMountCutout(true), 1200);
+    return () => window.clearTimeout(id);
+  }, [prefersReducedMotion]);
+
   useEffect(() => {
     if (prefersReducedMotion) return;
     let rafId: number;
@@ -165,6 +174,7 @@ export default function HeroSection(): JSX.Element {
 
   return (
     <div
+      data-hero
       className="relative min-h-screen lg:h-screen flex flex-col lg:flex-row items-stretch px-4 sm:px-6 md:px-20 lg:px-32 xl:px-40 pb-0 overflow-hidden bg-background"
       style={{ isolation: "isolate" }}
     >
@@ -201,8 +211,19 @@ export default function HeroSection(): JSX.Element {
         )}
       </AnimatePresence>
       {/* Image */}
-      <div className="relative z-10 lg:w-1/2 flex justify-center items-end order-last lg:order-last pt-0 lg:pt-0">
-        <FloatingImage mainImage={mainImage} />
+      <div className="relative z-10 flex justify-center items-end order-last lg:order-last lg:w-1/2 lg:items-end max-lg:h-[100dvh] max-lg:min-h-0 max-lg:items-center max-lg:justify-center max-lg:overflow-hidden -mx-4 sm:-mx-6 md:-mx-20 lg:mx-0">
+        <FloatingImage mainImage={mainImage} plate={cutoutParticles}>
+          {mountCutout && (
+            <CutoutParticles
+              src={mainImage}
+              onReady={() => setCutoutParticles(true)}
+              onFailure={() => {
+                setCutoutParticles(false);
+                setMountCutout(false);
+              }}
+            />
+          )}
+        </FloatingImage>
       </div>
 
       {/* Content */}

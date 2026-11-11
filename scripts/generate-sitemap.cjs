@@ -26,6 +26,7 @@ const staticRoutes = [
   '/git-cheatsheet',
   '/docker-cheatsheet',
   '/system-design',
+  '/leetcode-25',
   '/resources',
   '/skills',
   '/books',
