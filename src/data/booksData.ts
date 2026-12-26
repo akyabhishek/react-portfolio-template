@@ -7,6 +7,10 @@ export type Book = {
   startDate?: string;
   finishDate?: string;
   coverUrl: string;
+  /** Page count. Sets how thick the book is on the bookshelf. */
+  pages?: number;
+  /** Spine width in px on the bookshelf (about 24 to 68). Overrides `pages`. */
+  thickness?: number;
   recommendation?:
     | "Skip"
     | "Timepass"
@@ -22,6 +26,7 @@ export const books: {
   readBooks: [
     {
       title: "How to Win Friends and Influence People",
+      pages: 283,
       author: "Dale Carnegie",
       genres: ["Self-help", "Personal Development"],
       note: "A practical guide on improving communication skills and building meaningful relationships by understanding human psychology.",
@@ -114,6 +119,7 @@ export const books: {
     {
       title:
         "How to Talk to Anyone: 92 Little Tricks for Big Success in Relationships",
+      pages: 345,
       author: "Leil Lowndes",
       genres: ["Self-Help", "Communication", "Relationships"],
       note: "",
@@ -122,6 +128,7 @@ export const books: {
     },
     {
       title: "Aughad / औघड़",
+      pages: 384,
       author: "Nilotpal Mrinal",
       genres: ["Hindi Literature", "Social Fiction", "Contemporary Fiction"],
       note: "",
@@ -139,6 +146,7 @@ export const books: {
 
     {
       title: "Aapka Bunti",
+      pages: 207,
       author: "Mannu Bhandari",
       genres: ["Hindi Literature", "Literary Fiction", "Family"],
       note: "",
@@ -163,6 +171,7 @@ export const books: {
     },
     {
       title: "The Trial",
+      pages: 340,
       author: "Franz Kafka",
       genres: [
         "Classic Literature",
@@ -175,6 +184,7 @@ export const books: {
     },
     {
       title: "October Junction",
+      pages: 150,
       author: "Divya Prakash Dubey",
       genres: ["Hindi Literature", "Romance", "Contemporary Fiction"],
       note: "",

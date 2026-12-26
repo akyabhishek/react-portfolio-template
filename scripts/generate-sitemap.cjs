@@ -31,6 +31,7 @@ const staticRoutes = [
   '/skills',
   '/books',
   '/links',
+  '/quotes',
   '/roadmap-for-product-based-company',
   '/clock',
   '/x',

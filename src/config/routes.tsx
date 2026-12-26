@@ -46,6 +46,7 @@ const SkillsPage = lazy(() => import("@/pages/SkillsPage"));
 const BooksPage = lazy(() => import("@/pages/BooksPage"));
 const ProjectsPage = lazy(() => import("@/pages/ProjectsPage"));
 const HiddenPages = lazy(() => import("@/pages/HiddenPages"));
+const QuotesPage = lazy(() => import("@/pages/QuotesPage"));
 
 function SuspenseWrapper({ children }: { children: React.ReactNode }) {
   return (
@@ -350,6 +351,10 @@ const router = createBrowserRouter([
         ),
       },
       {
+        path: "/bookshelf",
+        element: <Navigate to="/books?view=shelf" replace />,
+      },
+      {
         path: "/book",
         element: <Navigate to="/books" replace />,
       },
@@ -396,6 +401,14 @@ const router = createBrowserRouter([
     element: (
       <SuspenseWrapper>
         <ClockPage />
+      </SuspenseWrapper>
+    ),
+  },
+  {
+    path: "/quotes",
+    element: (
+      <SuspenseWrapper>
+        <QuotesPage />
       </SuspenseWrapper>
     ),
   },
