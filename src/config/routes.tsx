@@ -2,6 +2,7 @@ import { createBrowserRouter, Navigate } from "react-router-dom";
 import { lazy, Suspense } from "react";
 import Home from "@/pages/Home";
 import { Navbar } from "@/components/Navbar";
+import { Loader } from "@/components/ui/loader";
 import NotFound from "@/pages/NotFound";
 import WellKnown from "@/pages/WellKnown";
 
@@ -53,7 +54,7 @@ function SuspenseWrapper({ children }: { children: React.ReactNode }) {
     <Suspense
       fallback={
         <div className="flex items-center justify-center min-h-screen">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-muted-foreground border-t-transparent" />
+          <Loader variant="scramble" size={36} />
         </div>
       }
     >

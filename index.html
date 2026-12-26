@@ -105,7 +105,35 @@
 </head>
 
 <body>
-  <div id="root"></div>
+  <div id="root">
+    <!-- Shown until React mounts and replaces it. Mirrors the scramble variant in components/ui/loader.tsx -->
+    <div id="boot-loader" role="status" aria-label="Loading"
+      style="display:flex;align-items:center;justify-content:center;min-height:100vh;background:#0a0a0a;color:#fafafa">
+      <span aria-hidden="true"
+        style="font:500 15px 'IBM Plex Mono',ui-monospace,Consolas,monospace;letter-spacing:.2em;white-space:pre">LOADING</span>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var box = document.getElementById("boot-loader");
+      var word = box.firstElementChild;
+      var theme;
+      try { theme = localStorage.getItem("vite-ui-theme"); } catch (e) {}
+      if (theme === "light" || (theme === "system" && !matchMedia("(prefers-color-scheme: dark)").matches)) {
+        box.style.background = "#fff";
+        box.style.color = "#0a0a0a";
+      }
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var text = "LOADING", glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<>/*#@", tick = 0;
+      var id = setInterval(function () {
+        if (!box.isConnected) return clearInterval(id);
+        var revealed = tick++ % (text.length + 4);
+        word.textContent = text.split("").map(function (char, i) {
+          return i < revealed ? char : glyphs[Math.floor(Math.random() * glyphs.length)];
+        }).join("");
+      }, 80);
+    })();
+  </script>
   <script type="module" src="/src/main.tsx"></script>
 </body>
 
