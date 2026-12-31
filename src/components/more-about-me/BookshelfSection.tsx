@@ -1,12 +1,14 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Volume2, VolumeX } from "lucide-react";
 import { Bookshelf, type BookshelfBook } from "@/components/ui/bookshelf";
 import { Button } from "@/components/ui/button";
 import { books, type Book } from "@/data/booksData";
+import { coverColor } from "@/lib/cover-color";
 
-// Spine cloth, picked from each cover. Books not listed use FALLBACK_COLORS,
-// so adding one to booksData is enough to put it on the shelf.
+// Spine cloth, hand-picked from each cover. Books not listed take the main
+// color of their cover image, so adding one to booksData is enough.
+// FALLBACK_COLORS show while that loads, or if the image can't be read.
 const SPINE_COLORS: Record<string, string> = {
   "How to Win Friends and Influence People": "#e9e6df",
   "Gunahon Ka Devta": "#a4574c",
@@ -23,7 +25,6 @@ const SPINE_COLORS: Record<string, string> = {
   "Aapka Bunti": "#479fb0",
   "Ret Ki Machhali | रेत की मछली": "#4d5777",
   "Deewar Mein Ek Khidki Rahti Thi": "#194953",
-  "The Trial": "#0c2012",
   "October Junction": "#fec90a",
   "The Psychology of Money": "#6f9a86",
   "Jaun Elia: Ek Ajab Ghazab Shayar": "#1a1814",
@@ -39,13 +40,36 @@ function spineThickness({ title, pages, thickness }: Book): number {
   return 38 + ((title.length * 7) % 15);
 }
 
-function toShelfBook(book: Book, index: number): BookshelfBook {
+/** Cover colors by title, for books without a hand-picked one. */
+function useCoverColors(items: Book[]) {
+  const [colors, setColors] = useState<Record<string, string>>({});
+  useEffect(() => {
+    let active = true;
+    items.forEach(({ title, coverUrl }) => {
+      if (SPINE_COLORS[title]) return;
+      coverColor(coverUrl).then((color) => {
+        if (active && color) setColors((all) => ({ ...all, [title]: color }));
+      });
+    });
+    return () => {
+      active = false;
+    };
+  }, [items]);
+  return colors;
+}
+
+function toShelfBook(
+  book: Book,
+  index: number,
+  coverColors: Record<string, string>,
+): BookshelfBook {
   return {
     id: book.title,
     title: book.title,
     author: book.author,
     color:
       SPINE_COLORS[book.title] ??
+      coverColors[book.title] ??
       FALLBACK_COLORS[index % FALLBACK_COLORS.length],
     coverImage: book.coverUrl,
     thickness: spineThickness(book),
@@ -130,6 +154,7 @@ function Shelf({
 }) {
   const [openId, setOpenId] = useState<string | null>(defaultOpen);
   const openBook = items.find((book) => book.title === openId);
+  const coverColors = useCoverColors(items);
 
   return (
     <section>
@@ -141,7 +166,7 @@ function Shelf({
       </div>
       <Bookshelf
         label={title}
-        books={items.map(toShelfBook)}
+        books={items.map((book, i) => toShelfBook(book, i, coverColors))}
         value={openId}
         onValueChange={setOpenId}
         sound={sound}

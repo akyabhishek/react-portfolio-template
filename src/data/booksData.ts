@@ -26,7 +26,7 @@ export const books: {
   readBooks: [
     {
       title: "How to Win Friends and Influence People",
-      pages: 283,
+      pages: 296,
       author: "Dale Carnegie",
       genres: ["Self-help", "Personal Development"],
       note: "A practical guide on improving communication skills and building meaningful relationships by understanding human psychology.",
@@ -39,6 +39,7 @@ export const books: {
     },
     {
       title: "Gunahon Ka Devta",
+      pages: 257,
       author: "Dharamvir Bharati",
       genres: ["Fiction", "Romance", "Tragedy"],
       note: "A deeply emotional story about unspoken love and sacrifice that shows how societal norms can overpower personal feelings.",
@@ -50,6 +51,7 @@ export const books: {
     },
     {
       title: "Jail Diary of Bhagat Singh",
+      pages: 200,
       author: "Bhagat Singh",
       genres: ["Non-fiction", "Political", "Philosophy"],
       note: "A powerful collection of thoughts reflecting revolutionary ideology, intellectual depth, and the vision of a just society.",
@@ -62,6 +64,7 @@ export const books: {
     },
     {
       title: "The Metamorphosis",
+      pages: 64,
       author: "Franz Kafka",
       genres: ["Fiction", "Absurdism", "Existentialism"],
       note: "A haunting story about alienation and identity that reflects how society treats individuals when they no longer fit norms.",
@@ -74,6 +77,7 @@ export const books: {
     },
     {
       title: "The Subtle Art of Not Giving a F*ck",
+      pages: 224,
       author: "Mark Manson",
       genres: ["Self-help", "Personal Development"],
       note: "A refreshing take on self-improvement that challenges conventional ideas about happiness, values, and what truly deserves our attention.",
@@ -86,6 +90,7 @@ export const books: {
     },
     {
       title: "Why I Am an Atheist",
+      pages: 160,
       author: "Bhagat Singh",
       genres: ["Non-fiction", "Philosophy", "Political"],
       note: "What stayed with me wasn’t just Bhagat Singh’s rejection of God, but the mind behind it. The other essays, letters and writings on revolution, politics, language, justice and the responsibilities of young political workers show that he wasn’t merely a revolutionary with a gun, he was a thinker who fought just as fiercely with his pen and ideas.",
@@ -97,6 +102,7 @@ export const books: {
     },
     {
       title: "Kasap",
+      pages: 312,
       author: "Manohar Shyam Joshi",
       genres: ["Hindi Literature", "Literary Fiction", "Romance"],
       note: "A deeply layered story exploring love, human relationships, and the complexities of desire and morality.",
@@ -106,10 +112,24 @@ export const books: {
       recommendation: "Must Read",
       coverUrl: "https://m.media-amazon.com/images/I/41k6D+zAYtL._SL1500_.jpg",
     },
+    {
+      title: "White Nights",
+      pages: 112,
+      author: "Fyodor Dostoyevsky",
+      genres: ["Classic Literature", "Literary Fiction", "Romance"],
+      note: "A tender, bittersweet story of a lonely dreamer who finds connection over a few nights in St. Petersburg, showing how even a brief moment of happiness can stay with someone for a lifetime.",
+      status: "Read",
+      startDate: "Dec 25, 2026",
+      finishDate: "Dec 30, 2026",
+      recommendation: "Must Read",
+      coverUrl:
+        "https://m.media-amazon.com/images/I/51-JzC9iZkL._UF1000,1000_QL80_.jpg",
+    },
   ],
   wantToReadBooks: [
     {
       title: "Andha Ullu",
+      pages: 120,
       author: "Sadegh Hedayat, Nasera Sharma",
       genres: ["World Literature", "Hindi Literature", "Literary Fiction"],
       note: "",
@@ -119,7 +139,7 @@ export const books: {
     {
       title:
         "How to Talk to Anyone: 92 Little Tricks for Big Success in Relationships",
-      pages: 345,
+      pages: 352,
       author: "Leil Lowndes",
       genres: ["Self-Help", "Communication", "Relationships"],
       note: "",
@@ -137,6 +157,7 @@ export const books: {
     },
     {
       title: "Prema",
+      pages: 219,
       author: "Premchand",
       genres: ["Hindi Literature", "Classic Literature", "Social Fiction"],
       note: "",
@@ -146,7 +167,7 @@ export const books: {
 
     {
       title: "Aapka Bunti",
-      pages: 207,
+      pages: 208,
       author: "Mannu Bhandari",
       genres: ["Hindi Literature", "Literary Fiction", "Family"],
       note: "",
@@ -155,6 +176,7 @@ export const books: {
     },
     {
       title: "Ret Ki Machhali | रेत की मछली",
+      pages: 150,
       author: "Kanta Bharti",
       genres: ["Hindi Literature", "Literary Fiction", "Psychological Fiction"],
       note: "",
@@ -163,6 +185,7 @@ export const books: {
     },
     {
       title: "Deewar Mein Ek Khidki Rahti Thi",
+      pages: 248,
       author: "Vinod Kumar Shukla",
       genres: ["Hindi Literature", "Literary Fiction", "Magical Realism"],
       note: "",
@@ -171,7 +194,7 @@ export const books: {
     },
     {
       title: "The Trial",
-      pages: 340,
+      pages: 234,
       author: "Franz Kafka",
       genres: [
         "Classic Literature",
@@ -180,7 +203,7 @@ export const books: {
       ],
       note: "",
       status: "Want to read",
-      coverUrl: "https://m.media-amazon.com/images/I/41tGBHEp5dL._SL1500_.jpg",
+      coverUrl: "https://m.media-amazon.com/images/I/51+AQlVf4oL._SL1176_.jpg",
     },
     {
       title: "October Junction",
@@ -193,6 +216,7 @@ export const books: {
     },
     {
       title: "The Psychology of Money",
+      pages: 256,
       author: "Morgan Housel",
       genres: ["Personal Finance", "Psychology", "Non-Fiction"],
       note: "",
@@ -201,6 +225,7 @@ export const books: {
     },
     {
       title: "Jaun Elia: Ek Ajab Ghazab Shayar",
+      pages: 371,
       author: "Jaun Elia, Muntazir Firozabad",
       genres: ["Urdu Literature", "Poetry", "Biography"],
       note: "",
@@ -209,6 +234,7 @@ export const books: {
     },
     {
       title: "Godan",
+      pages: 432,
       author: "Premchand",
       genres: ["Hindi Literature", "Classic Literature", "Social Fiction"],
       note: "",
